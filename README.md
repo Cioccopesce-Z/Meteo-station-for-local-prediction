@@ -1,4 +1,4 @@
-Meteo-Station-for-Local-Prediction
+# Meteo-Station-for-Local-Prediction
 
 A project focused on developing an affordable, modular and flexible infrastructure connecting an ESP32-based sensor station, a dedicated computer for data processing and custom AI inference, and an application.
 
