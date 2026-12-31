@@ -4,11 +4,11 @@ it is a project about developing an infrastrucure chaining a sensor's station us
 about:
 System Architecture
 
-The architecture is based on three main components:
+Components
 
-- ESP32 / Station ("esp32-sensors") — Central node responsible for collecting, exchanging and forwarding data.
+- ESP32 / Station ("esp32-sensors") — Central node responsible for collecting, exchanging and forwarding data between the computer and the application.
 - Computer — Processes incoming tensors and generates predictions.
-- Application — Receives and handles prediction data directly from the ESP32.
+- Application — Receives and handles prediction data directly from the ESP32, independently of the computer.
 
 Data Flow
 
@@ -21,9 +21,9 @@ flowchart TD
     PC -->|"CSV (predictions)"| ESP
     ESP -->|"JSON (predictions)"| APP
 
-    classDef esp fill:#34305c,stroke:#9b8bff,color:#fff,stroke-width:2px
-    classDef pc fill:#263b50,stroke:#70baff,color:#fff,stroke-width:2px
-    classDef app fill:#354b3d,stroke:#83d6a0,color:#fff,stroke-width:2px
+    classDef esp fill:#34305c,stroke:#8b80d0,color:#fff
+    classDef pc fill:#263b50,stroke:#609acb,color:#fff
+    classDef app fill:#354b3d,stroke:#75b98a,color:#fff
 
     class ESP esp
     class PC pc
@@ -34,6 +34,11 @@ Communication Protocols
 Direction| Data format| Purpose
 ESP32 → Computer| Tensor| Input data transmission
 Computer → ESP32| CSV| Prediction delivery
-ESP32 → Application| JSON| Prediction transmission
+ESP32 → Application| JSON| Prediction distribution
 
-The ESP32 maintains two separate communication channels: one with the Computer for data processing and another with the Application for prediction delivery.
+Architecture Notes
+
+- The ESP32 acts as the central communication node.
+- The computer handles tensor processing and prediction generation.
+- The application communicates with the ESP32 without depending on the computer.
+- The ESP32 maintains independent communication links with both endpoints.
